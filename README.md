@@ -59,7 +59,8 @@ python3 design/covers.py                       # regenerates the part plates (on
 
 The site is one static file, so Cloudflare serves it from `public/` with no server code (`wrangler.jsonc`).
 Anyone with the link can read every lesson, and progress is saved in each visitor's browser.
-Steps are in [DEPLOY.md](DEPLOY.md).
+Steps are in [DEPLOY.md](DEPLOY.md). For Netlify, connect the repo and it serves `public/` using `netlify.toml`
+(no build step).
 
 The same page also works as a claude.ai artifact (`dist/index.html`), where progress syncs across devices
 and the "Ask the tutor" box appears.

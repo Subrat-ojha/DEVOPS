@@ -6,6 +6,20 @@ visitor's progress is saved in their own browser.
 
 Cloudflare's dashboard changes now and then, so button names may differ a little from these steps.
 
+## Deploy to Netlify
+
+`netlify.toml` in the repo root tells Netlify to serve the `public/` folder, so no build step is needed.
+
+1. In [Netlify](https://app.netlify.com), click **Add new site** → **Import an existing project**, pick GitHub and this repo.
+2. Leave **Build command** empty and **Publish directory** as `public` (the config file already says so).
+3. Click **Deploy**. Every push to `main` then redeploys on its own.
+
+Or, without GitHub: run `npx netlify deploy --prod --dir public` from the repo, or drag the `public/` folder
+onto [app.netlify.com/drop](https://app.netlify.com/drop).
+
+Netlify is an alternative to Cloudflare, not an addition; the same page is deployed either way. After a rebuild,
+run the deploy (or let the connected site redeploy) so `public/index.html` updates.
+
 ## Quickest: one script on your Mac
 
 ```bash
